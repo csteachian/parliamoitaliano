@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Italiano — Learn to Speak</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f5f0e8;
+        --ink: #1a1a18;
+        --terracotta: #c4613a;
+        --sage: #7a8c6e;
+        --gold: #c9a84c;
+        --warm-grey: #9e9589;
+        --card-bg: #fdfaf4;
+        --border: #e0d8ca;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Decorative top band */
+      .top-band {
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          var(--terracotta),
+          var(--gold),
+          var(--sage)
+        );
+      }
+
+      header {
+        width: 100%;
+        max-width: 780px;
+        padding: 48px 24px 24px;
+        text-align: center;
+      }
+
+      .flag-line {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .flag-stripe {
+        width: 28px;
+        height: 4px;
+        border-radius: 2px;
+      }
+      .stripe-green {
+        background: #009246;
+      }
+      .stripe-white {
+        background: #fff;
+        border: 1px solid var(--border);
+      }
+      .stripe-red {
+        background: #ce2b37;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.2rem, 6vw, 3.4rem);
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        line-height: 1.1;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--terracotta);
+      }
+
+      .subtitle {
+        margin-top: 10px;
+        font-size: 0.95rem;
+        color: var(--warm-grey);
+        font-weight: 300;
+        letter-spacing: 0.3px;
+      }
+
+      main {
+        width: 100%;
+        max-width: 780px;
+        padding: 16px 24px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      /* Cards */
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      }
+
+      .card-label {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: var(--warm-grey);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 140px;
+        background: transparent;
+        border: none;
+        outline: none;
+        resize: vertical;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--ink);
+        font-weight: 300;
+      }
+
+      textarea::placeholder {
+        color: var(--warm-grey);
+        font-style: italic;
+      }
+
+      /* Translate button */
+      .btn-translate {
+        width: 100%;
+        padding: 16px 24px;
+        background: var(--terracotta);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition:
+          background 0.2s,
+          transform 0.1s,
+          box-shadow 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 4px 16px rgba(196, 97, 58, 0.25);
+      }
+
+      .btn-translate:hover {
+        background: #b55533;
+        box-shadow: 0 6px 20px rgba(196, 97, 58, 0.35);
+      }
+      .btn-translate:active {
+        transform: scale(0.99);
+      }
+      .btn-translate:disabled {
+        background: var(--warm-grey);
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+
+      /* Result section */
+      .result-section {
+        display: none;
+      }
+      .result-section.visible {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .italian-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: var(--ink);
+        font-style: italic;
+      }
+
+      .english-echo {
+        font-size: 0.88rem;
+        color: var(--warm-grey);
+        line-height: 1.6;
+        font-weight: 300;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+        margin-top: 4px;
+      }
+
+      /* Audio controls */
+      .audio-controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-play {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        background: var(--ink);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+
+      .btn-play:hover {
+        background: #333;
+      }
+      .btn-play:active {
+        transform: scale(0.98);
+      }
+      .btn-play.playing {
+        background: var(--sage);
+      }
+
+      .speed-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+
+      .speed-label {
+        font-size: 0.8rem;
+        color: var(--warm-grey);
+        font-weight: 300;
+      }
+
+      .speed-btns {
+        display: flex;
+        gap: 4px;
+      }
+
+      .speed-btn {
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        background: transparent;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-family: "DM Sans", sans-serif;
+        cursor: pointer;
+        color: var(--ink);
+        transition: all 0.15s;
+      }
+
+      .speed-btn.active {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+
+      /* Word-by-word breakdown */
+      .breakdown-toggle {
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        color: var(--warm-grey);
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .breakdown-toggle:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+
+      .breakdown-panel {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .breakdown-panel.open {
+        display: flex;
+      }
+
+      .word-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+      }
+
+      .word-row:last-child {
+        border-bottom: none;
+      }
+
+      .word-it {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--terracotta);
+        font-size: 1rem;
+      }
+
+      .word-en {
+        color: var(--warm-grey);
+        font-weight: 300;
+      }
+
+      .word-play-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+        color: var(--terracotta);
+      }
+
+      .word-play-btn:hover {
+        background: var(--terracotta);
+        color: white;
+        border-color: var(--terracotta);
+      }
+
+      /* Loading spinner */
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading .spinner {
+        display: block;
+      }
+      .loading .btn-icon {
+        display: none;
+      }
+
+      /* Voice warning */
+      .voice-note {
+        font-size: 0.78rem;
+        color: var(--warm-grey);
+        font-style: italic;
+        padding: 10px 14px;
+        background: rgba(0, 0, 0, 0.03);
+        border-radius: 6px;
+        border-left: 3px solid var(--gold);
+      }
+
+      /* Waveform animation */
+      .waveform {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .waveform.active {
+        opacity: 1;
+      }
+
+      .wave-bar {
+        width: 3px;
+        border-radius: 2px;
+        background: var(--sage);
+        animation: wave 1.1s ease-in-out infinite;
+      }
+
+      .wave-bar:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .wave-bar:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .wave-bar:nth-child(4) {
+        animation-delay: 0.45s;
+      }
+      .wave-bar:nth-child(5) {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          height: 6px;
+        }
+        50% {
+          height: 20px;
+        }
+      }
+
+      /* Decorative quote */
+      .quote-block {
+        text-align: center;
+        padding: 8px 0 0;
+      }
+
+      .quote-block blockquote {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 0.95rem;
+        color: var(--warm-grey);
+      }
+
+      .quote-block cite {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.75rem;
+        color: var(--warm-grey);
+        font-style: normal;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      footer {
+        margin-top: auto;
+        padding: 20px;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--warm-grey);
+        letter-spacing: 0.3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-band"></div>
+
+    <header>
+      <div class="flag-line">
+        <div class="flag-stripe stripe-green"></div>
+        <div class="flag-stripe stripe-white"></div>
+        <div class="flag-stripe stripe-red"></div>
+      </div>
+      <h1>Parla <em>Italiano</em></h1>
+      <p class="subtitle">Paste any text in English — hear it in Italian</p>
+    </header>
+
+    <main>
+      <!-- Input card -->
+      <div class="card">
+        <div class="card-label">Your text in English</div>
+        <textarea
+          id="inputText"
+          placeholder="Paste or type anything here — a phrase, a sentence, a paragraph…"
+        ></textarea>
+      </div>
+
+      <button class="btn-translate" id="translateBtn">
+        <span class="btn-icon">✦ Translate &amp; Speak</span>
+        <div class="spinner"></div>
+      </button>
+
+      <!-- Result section -->
+      <div class="result-section" id="resultSection">
+        <div class="card">
+          <div class="card-label">In italiano</div>
+          <p class="italian-text" id="italianText"></p>
+          <p class="english-echo" id="englishEcho"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Listen &amp; Practise</div>
+
+          <div class="audio-controls">
+            <button class="btn-play" id="playBtn">
+              <span id="playIcon">▶ Play</span>
+              <div class="waveform" id="waveform">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+              </div>
+            </button>
+
+            <div class="speed-wrap">
+              <span class="speed-label">Speed</span>
+              <div class="speed-btns">
+                <button class="speed-btn" data-rate="0.6">Slow</button>
+                <button class="speed-btn active" data-rate="0.9">Normal</button>
+                <button class="speed-btn" data-rate="1.2">Fast</button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="voice-note"
+            id="voiceNote"
+            style="margin-top: 14px; display: none"
+          ></div>
+        </div>
+
+        <div class="card" id="breakdownCard">
+          <div class="card-label">Word by word</div>
+          <button class="breakdown-toggle" id="breakdownToggle">
+            ▸ Show word-by-word breakdown
+          </button>
+          <div class="breakdown-panel" id="breakdownPanel"></div>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        <blockquote>
+          "Una lingua diversa è una diversa visione della vita."
+        </blockquote>
+        <cite>— Federico Fellini</cite>
+      </div>
+    </main>
+
+    <footer>
+      Powered by Claude · Speaks with your browser's Italian voice
+    </footer>
+
+    <script>
+      let currentItalian = "";
+      let speechRate = 0.9;
+      let currentUtterance = null;
+
+      // Wire up all event listeners once DOM is ready
+      document.addEventListener("DOMContentLoaded", () => {
+        document
+          .getElementById("translateBtn")
+          .addEventListener("click", doTranslate);
+        document
+          .getElementById("playBtn")
+          .addEventListener("click", handlePlayBtn);
+        document
+          .getElementById("breakdownToggle")
+          .addEventListener("click", toggleBreakdown);
+        document.querySelectorAll(".speed-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            speechRate = parseFloat(btn.dataset.rate);
+            document
+              .querySelectorAll(".speed-btn")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+          speechSynthesis.onvoiceschanged = () => {};
+        }
+      });
+
+      async function doTranslate() {
+        const text = document.getElementById("inputText").value.trim();
+        if (!text) {
+          alert("Please enter some text first.");
+          return;
+        }
+
+        const btn = document.getElementById("translateBtn");
+        btn.disabled = true;
+        btn.classList.add("loading");
+
+        try {
+          const response = await fetch(
+            "https://api.anthropic.com/v1/messages",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                model: "claude-sonnet-4-20250514",
+                max_tokens: 1000,
+                system: `You are an Italian language tutor. The user gives you English text.
+Return ONLY a JSON object (no markdown, no backticks) with these fields:
+{
+  "italian": "the full translation in Italian",
+  "english": "the original English text (verbatim)",
+  "words": [
+    { "it": "Italian word or short phrase", "en": "English meaning" }
+  ]
+}
+The "words" array should cover the key vocabulary words or phrases (not every single article/preposition), aiming for the most interesting/useful 6-12 items.`,
+                messages: [{ role: "user", content: text }],
+              }),
+            },
+          );
+
+          const data = await response.json();
+          const raw = data.content.find((b) => b.type === "text")?.text || "";
+
+          let parsed;
+          try {
+            parsed = JSON.parse(raw);
+          } catch {
+            const clean = raw.replace(/```json|```/g, "").trim();
+            parsed = JSON.parse(clean);
+          }
+
+          currentItalian = parsed.italian;
+          document.getElementById("italianText").textContent = parsed.italian;
+          document.getElementById("englishEcho").textContent = parsed.english;
+
+          buildWordBreakdown(parsed.words || []);
+          setupVoice();
+
+          document.getElementById("resultSection").classList.add("visible");
+          document
+            .getElementById("resultSection")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (err) {
+          alert("Something went wrong: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove("loading");
+        }
+      }
+
+      function setupVoice() {
+        const voices = speechSynthesis.getVoices();
+        const itVoice = voices.find((v) => v.lang.startsWith("it"));
+        const note = document.getElementById("voiceNote");
+        if (itVoice) {
+          note.textContent = "🔊 Using voice: " + itVoice.name;
+          note.style.display = "block";
+        } else {
+          note.textContent =
+            "⚠ No Italian voice found on this device. Your browser will use a default voice — for best results, install an Italian voice in your system settings.";
+          note.style.display = "block";
+        }
+      }
+
+      function speakWord(word) {
+        speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = "it-IT";
+        utter.rate = 0.7;
+        const voices = speechSynthesis.getVoices();
+        const itVoice = voices.find((v) => v.lang.startsWith("it"));
+        if (itVoice) utter.voice = itVoice;
+        speechSynthesis.speak(utter);
+      }
+
+      function handlePlayBtn() {
+        const playBtn = document.getElementById("playBtn");
+        const playIcon = document.getElementById("playIcon");
+        const waveform = document.getElementById("waveform");
+
+        // If currently playing, stop
+        if (currentUtterance) {
+          speechSynthesis.cancel();
+          currentUtterance = null;
+          playBtn.classList.remove("playing");
+          playIcon.textContent = "▶ Play";
+          waveform.classList.remove("active");
+          return;
+        }
+
+        if (!currentItalian) return;
+
+        const utter = new SpeechSynthesisUtterance(currentItalian);
+        utter.lang = "it-IT";
+        utter.rate = speechRate;
+        const voices = speechSynthesis.getVoices();
+        const itVoice = voices.find((v) => v.lang.startsWith("it"));
+        if (itVoice) utter.voice = itVoice;
+
+        playBtn.classList.add("playing");
+        playIcon.textContent = "■ Stop";
+        waveform.classList.add("active");
+
+        utter.onend = () => {
+          playBtn.classList.remove("playing");
+          playIcon.textContent = "▶ Play";
+          waveform.classList.remove("active");
+          currentUtterance = null;
+        };
+
+        currentUtterance = utter;
+        speechSynthesis.speak(utter);
+      }
+
+      function buildWordBreakdown(words) {
+        const panel = document.getElementById("breakdownPanel");
+        panel.innerHTML = "";
+        words.forEach((w) => {
+          const row = document.createElement("div");
+          row.className = "word-row";
+
+          const itSpan = document.createElement("span");
+          itSpan.className = "word-it";
+          itSpan.textContent = w.it;
+
+          const enSpan = document.createElement("span");
+          enSpan.className = "word-en";
+          enSpan.textContent = w.en;
+
+          const playBtn = document.createElement("button");
+          playBtn.className = "word-play-btn";
+          playBtn.title = "Hear it";
+          playBtn.innerHTML =
+            '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><polygon points="2,1 9,5 2,9"/></svg>';
+          playBtn.addEventListener("click", () => speakWord(w.it));
+
+          row.appendChild(itSpan);
+          row.appendChild(enSpan);
+          row.appendChild(playBtn);
+          panel.appendChild(row);
+        });
+      }
+
+      function toggleBreakdown() {
+        const panel = document.getElementById("breakdownPanel");
+        const toggle = document.getElementById("breakdownToggle");
+        const open = panel.classList.toggle("open");
+        toggle.textContent = open
+          ? "▾ Hide word-by-word breakdown"
+          : "▸ Show word-by-word breakdown";
+      }
+    </script>
+  </body>
+</html>
